@@ -1,0 +1,371 @@
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;text-transform:uppercase;letter-spacing:.02em}
+  .app{display:grid;grid-template-columns:1fr 320px;gap:14px;padding:1rem 0;align-items:start}
+  .panel{background:#1e1e2e;border:0.5px solid #3a3a5c;border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:14px}
+  h2{font-size:13px;font-weight:500;color:#a78bfa;margin-bottom:.75rem;letter-spacing:.08em}
+  label{font-size:11px;color:#7c7c9e;display:block;margin-bottom:3px}
+  input,select{width:100%;background:#12121f;border:.5px solid #3a3a5c;color:#e2e2f0;border-radius:var(--border-radius-md);padding:7px 10px;font-size:12px;text-transform:uppercase}
+  input:focus{outline:none;border-color:#7c3aed}
+  input::placeholder{color:#3a3a5c;text-transform:uppercase}
+  .btn{border-radius:var(--border-radius-md);padding:7px 14px;font-size:12px;cursor:pointer;font-weight:500;text-transform:uppercase;letter-spacing:.06em;border:none}
+  .btn-purple{background:#7c3aed;color:#fff}
+  .btn-purple:hover{background:#6d28d9}
+  .btn-green{background:#059669;color:#fff}
+  .btn-green:hover{background:#047857}
+  .btn-blue{background:#1d4ed8;color:#fff}
+  .btn-blue:hover{background:#1e40af}
+  .btn-red{background:#b91c1c;color:#fff}
+  .btn-red:hover{background:#991b1b}
+  .btn-outline{background:none;border:.5px solid #3a3a5c;color:#7c7c9e;font-size:11px;padding:4px 8px;cursor:pointer;border-radius:var(--border-radius-md);text-transform:uppercase}
+  .btn-outline:hover{color:#f87171;border-color:#f87171}
+  .btn-full{width:100%;padding:13px;font-size:14px}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .row{display:flex;gap:8px;align-items:flex-end;margin-bottom:10px}
+  .cardapio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin-bottom:.75rem;min-height:36px}
+  .card-item{background:#12121f;border:.5px solid #7c3aed44;border-radius:var(--border-radius-md);padding:7px 8px;cursor:pointer;text-align:left;transition:.15s;width:100%}
+  .card-item:hover{background:#7c3aed22;border-color:#7c3aed}
+  .ci-nome{font-size:12px;font-weight:500;color:#c4b5fd;display:block}
+  .ci-preco{font-size:11px;color:#7c7c9e}
+  .item-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:.5px solid #2a2a40;font-size:12px}
+  .item-nome{flex:1;color:#e2e2f0}
+  .item-sub{color:#7c7c9e;font-size:11px}
+  .item-total{font-weight:500;min-width:60px;text-align:right;color:#a78bfa}
+  .total-bar{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:1px solid #3a3a5c;margin:.75rem 0}
+  .total-label{font-size:12px;color:#7c7c9e}
+  .total-val{font-size:22px;font-weight:500;color:#34d399}
+  .pgto-tabs{display:flex;gap:6px;margin-bottom:.75rem}
+  .tab{flex:1;padding:8px 4px;border:.5px solid #3a3a5c;border-radius:var(--border-radius-md);background:#12121f;font-size:12px;cursor:pointer;text-align:center;color:#7c7c9e}
+  .tab.active.td{background:#064e3b;border-color:#34d399;color:#34d399;font-weight:500}
+  .tab.active.tc{background:#1e3a5f;border-color:#60a5fa;color:#60a5fa;font-weight:500}
+  .tab.active.tp{background:#4c1d95;border-color:#a78bfa;color:#a78bfa;font-weight:500}
+  .info-box{background:#12121f;border:.5px solid #3a3a5c;border-radius:var(--border-radius-md);padding:12px;font-size:12px;color:#7c7c9e;text-align:center}
+  .pix-val{font-size:20px;font-weight:500;color:#a78bfa;margin-top:4px}
+  .troco-box{background:#064e3b;border:.5px solid #34d399;border-radius:var(--border-radius-md);padding:8px 12px;font-size:12px;color:#34d399;display:flex;justify-content:space-between;margin-top:8px}
+  .troco-val{font-weight:500;font-size:16px}
+  .empty{color:#3a3a5c;font-size:12px;text-align:center;padding:1rem 0}
+  .badge{font-size:10px;padding:2px 8px;border-radius:99px;font-weight:500}
+  .bd{background:#064e3b;color:#34d399}
+  .bc{background:#1e3a5f;color:#60a5fa}
+  .bp{background:#4c1d95;color:#a78bfa}
+  .hist-item{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:.5px solid #2a2a40;font-size:12px;color:#7c7c9e}
+  .hist-item:last-child{border-bottom:none}
+  .nav{display:flex;gap:0;margin-bottom:1rem;border:.5px solid #3a3a5c;border-radius:var(--border-radius-md);overflow:hidden}
+  .nav-btn{flex:1;padding:9px;font-size:12px;border:none;background:#12121f;color:#7c7c9e;cursor:pointer;letter-spacing:.06em}
+  .nav-btn.active{background:#7c3aed;color:#fff;font-weight:500}
+  .rel-card{background:#12121f;border:.5px solid #3a3a5c;border-radius:var(--border-radius-md);padding:10px 12px;margin-bottom:8px}
+  .rel-label{font-size:10px;color:#7c7c9e;margin-bottom:2px}
+  .rel-val{font-size:20px;font-weight:500;color:#34d399}
+  .rel-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+  .pgrow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:.5px solid #2a2a40;font-size:12px;color:#e2e2f0}
+  .pgrow:last-child{border-bottom:none}
+  .success-overlay{text-align:center;padding:1rem 0}
+  .s-check{font-size:32px;margin-bottom:6px;color:#34d399}
+  .s-title{font-size:14px;font-weight:500;color:#34d399}
+  .s-sub{font-size:12px;color:#7c7c9e;margin-top:4px}
+  .header-bar{background:linear-gradient(135deg,#7c3aed,#4f46e5);border-radius:var(--border-radius-lg);padding:14px 1.25rem;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+  .header-title{font-size:16px;font-weight:500;color:#fff;letter-spacing:.1em}
+  .header-sub{font-size:11px;color:#c4b5fd}
+  .export-row{display:flex;gap:8px;margin-top:1rem}
+</style>
+
+<div class="header-bar">
+  <div>
+    <div class="header-title">Caixa de Vendas</div>
+    <div class="header-sub">Comidas e Bebidas</div>
+  </div>
+  <div style="font-size:12px;color:#c4b5fd" id="relogio"></div>
+</div>
+
+<div class="app">
+  <div>
+    <div class="panel">
+      <h2>📋 Cardápio</h2>
+      <div class="row">
+        <div style="flex:2"><label>Nome do produto</label><input id="c-nome" type="text" placeholder="Ex: Coxinha" /></div>
+        <div style="flex:1"><label>Preço R$</label><input id="c-preco" type="number" min="0" step="0.01" placeholder="0,00" /></div>
+        <button class="btn btn-purple" onclick="addCardapio()">+ Salvar</button>
+      </div>
+      <div class="cardapio-grid" id="cardapio-grid"><div class="empty">Nenhum item cadastrado.</div></div>
+    </div>
+
+    <div class="panel">
+      <h2>🛒 Pedido Atual</h2>
+      <div class="row">
+        <div style="flex:2"><label>Produto</label><input id="p-nome" type="text" placeholder="Nome do item" /></div>
+        <div style="flex:1"><label>Preço R$</label><input id="p-preco" type="number" min="0" step="0.01" placeholder="0,00" /></div>
+        <div style="width:58px"><label>Qtd</label><input id="p-qtd" type="number" min="1" value="1" style="width:58px" /></div>
+        <button class="btn btn-purple" onclick="addItem()">Adicionar</button>
+      </div>
+      <div id="items-list"><div class="empty">Nenhum item no pedido.</div></div>
+      <div class="total-bar">
+        <span class="total-label">Total a pagar</span>
+        <span class="total-val" id="total-val">R$ 0,00</span>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="nav">
+      <button class="nav-btn active" onclick="showPage('caixa',this)">💳 Caixa</button>
+      <button class="nav-btn" onclick="showPage('relatorio',this)">📊 Relatório</button>
+    </div>
+
+    <div id="page-caixa">
+      <div class="panel">
+        <h2>💳 Pagamento</h2>
+        <div class="pgto-tabs">
+          <div class="tab td active" onclick="setTab('dinheiro',this)">💵 Dinheiro</div>
+          <div class="tab tc" onclick="setTab('cartao',this)">💳 Cartão</div>
+          <div class="tab tp" onclick="setTab('pix',this)">📱 PIX</div>
+        </div>
+        <div id="pgto-area" style="margin-bottom:.75rem;min-height:60px">
+          <label>Valor recebido (R$)</label>
+          <input id="inp-rec" type="number" min="0" step="0.01" placeholder="0,00" oninput="calcTroco()" />
+          <div class="troco-box" id="troco-box" style="display:none">
+            <span>Troco</span><span class="troco-val" id="troco-val">R$ 0,00</span>
+          </div>
+        </div>
+        <div id="pgto-success" style="display:none"></div>
+        <button class="btn btn-green btn-full" id="cobrar-btn" onclick="cobrar()" disabled>✓ Registrar Pagamento</button>
+      </div>
+      <div class="panel">
+        <h2>🕐 Últimas Vendas</h2>
+        <div id="hist-list"><div class="empty">Sem vendas ainda.</div></div>
+      </div>
+    </div>
+
+    <div id="page-relatorio" style="display:none">
+      <div class="panel">
+        <h2>📊 Relatório do Dia</h2>
+        <div class="rel-grid">
+          <div class="rel-card"><div class="rel-label">Total Arrecadado</div><div class="rel-val" id="rel-total">R$ 0,00</div></div>
+          <div class="rel-card"><div class="rel-label">Nº de Vendas</div><div class="rel-val" id="rel-qtd">0</div></div>
+        </div>
+        <div class="rel-card" style="margin-bottom:10px"><div class="rel-label">Ticket Médio</div><div class="rel-val" id="rel-ticket">R$ 0,00</div></div>
+        <h2 style="margin-top:.5rem">Por Forma de Pagamento</h2>
+        <div id="rel-pgto" style="margin-top:.5rem"><div class="empty">Sem dados ainda.</div></div>
+        <h2 style="margin-top:1rem">Itens Mais Vendidos</h2>
+        <div id="rel-itens" style="margin-top:.5rem"><div class="empty">Sem dados ainda.</div></div>
+
+        <div class="export-row">
+          <button class="btn btn-blue" style="flex:1" onclick="exportCSV()">⬇ Baixar Excel (CSV)</button>
+          <button class="btn btn-green" style="flex:1" onclick="exportPDF()">⬇ Baixar PDF</button>
+        </div>
+        <button class="btn-outline btn-full" style="margin-top:8px;width:100%;padding:8px" onclick="resetDia()">🗑 Zerar Relatório</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let items=[],total=0,tab='dinheiro',historico=[],cardapio=[];
+  let vendas={dinheiro:{total:0,qtd:0},cartao:{total:0,qtd:0},pix:{total:0,qtd:0}};
+  let itensVendidos={};
+
+  function fmt(v){return 'R$ '+v.toFixed(2).replace('.',',')}
+  function fmtNum(v){return v.toFixed(2).replace('.',',')}
+
+  function tick(){const el=document.getElementById('relogio');if(el)el.textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+  tick();setInterval(tick,1000);
+
+  function addCardapio(){
+    const n=document.getElementById('c-nome').value.trim();
+    const p=parseFloat(document.getElementById('c-preco').value);
+    if(!n||isNaN(p)||p<=0)return;
+    cardapio.push({nome:n,preco:p,id:Date.now()});
+    document.getElementById('c-nome').value='';
+    document.getElementById('c-preco').value='';
+    renderCardapio();
+  }
+  function renderCardapio(){
+    const g=document.getElementById('cardapio-grid');
+    if(cardapio.length===0){g.innerHTML='<div class="empty">Nenhum item cadastrado.</div>';return;}
+    g.innerHTML=cardapio.map(c=>`<div style="position:relative"><button class="card-item" onclick="useCardapio(${c.id})"><span class="ci-nome">${c.nome}</span><span class="ci-preco">${fmt(c.preco)}</span></button><button class="btn-outline" style="position:absolute;top:2px;right:2px;padding:1px 5px;font-size:10px" onclick="removeCardapio(${c.id})">×</button></div>`).join('');
+  }
+  function useCardapio(id){const c=cardapio.find(x=>x.id===id);if(!c)return;document.getElementById('p-nome').value=c.nome;document.getElementById('p-preco').value=c.preco.toFixed(2);document.getElementById('p-qtd').value=1;}
+  function removeCardapio(id){cardapio=cardapio.filter(x=>x.id!==id);renderCardapio();}
+
+  function addItem(){
+    const n=document.getElementById('p-nome').value.trim();
+    const p=parseFloat(document.getElementById('p-preco').value);
+    const q=parseInt(document.getElementById('p-qtd').value)||1;
+    if(!n||isNaN(p)||p<=0)return;
+    items.push({nome:n,preco:p,qtd:q,id:Date.now()});
+    document.getElementById('p-nome').value='';document.getElementById('p-preco').value='';document.getElementById('p-qtd').value='1';
+    render();
+  }
+  function removeItem(id){items=items.filter(i=>i.id!==id);render();}
+
+  function render(){
+    total=items.reduce((s,i)=>s+i.preco*i.qtd,0);
+    document.getElementById('total-val').textContent=fmt(total);
+    const list=document.getElementById('items-list');
+    if(items.length===0){list.innerHTML='<div class="empty">Nenhum item no pedido.</div>';}
+    else{list.innerHTML=items.map(i=>`<div class="item-row"><div class="item-nome">${i.nome}<div class="item-sub">${i.qtd}x ${fmt(i.preco)}</div></div><div class="item-total">${fmt(i.preco*i.qtd)}</div><button class="btn-outline" onclick="removeItem(${i.id})">×</button></div>`).join('');}
+    document.getElementById('cobrar-btn').disabled=total<=0;
+    if(tab==='pix'){const pv=document.getElementById('pix-val-span');if(pv)pv.textContent=fmt(total);}
+    calcTroco();
+  }
+
+  function setTab(t,el){
+    tab=t;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');
+    const area=document.getElementById('pgto-area');
+    if(t==='dinheiro'){area.innerHTML=`<label>Valor recebido (R$)</label><input id="inp-rec" type="number" min="0" step="0.01" placeholder="0,00" oninput="calcTroco()" /><div class="troco-box" id="troco-box" style="display:none"><span>Troco</span><span class="troco-val" id="troco-val">R$ 0,00</span></div>`;}
+    else if(t==='cartao'){area.innerHTML=`<div class="info-box">Passe o cartão na maquininha<br><span style="font-size:11px;color:#3a3a5c">Débito ou Crédito</span></div>`;}
+    else{area.innerHTML=`<div class="info-box">PIX a cobrar<div class="pix-val"><span id="pix-val-span">${fmt(total)}</span></div></div>`;}
+  }
+
+  function calcTroco(){
+    if(tab!=='dinheiro')return;
+    const rec=parseFloat(document.getElementById('inp-rec')?.value)||0;
+    const box=document.getElementById('troco-box');const val=document.getElementById('troco-val');
+    if(!box)return;
+    if(rec>=total&&total>0){box.style.display='flex';val.textContent=fmt(rec-total);}else{box.style.display='none';}
+  }
+
+  function cobrar(){
+    if(total<=0)return;
+    const v={hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),data:new Date().toLocaleDateString('pt-BR'),total,forma:tab,nomes:items.map(i=>({nome:i.nome,qtd:i.qtd,preco:i.preco}))};
+    historico.unshift(v);if(historico.length>50)historico.pop();
+    vendas[tab].total+=total;vendas[tab].qtd+=1;
+    v.nomes.forEach(({nome,qtd})=>{itensVendidos[nome]=(itensVendidos[nome]||0)+qtd;});
+    const ps=document.getElementById('pgto-success');
+    ps.style.display='block';
+    ps.innerHTML=`<div class="success-overlay"><div class="s-check">✓</div><div class="s-title">Pagamento Registrado!</div><div class="s-sub">${fmt(total)} via ${tab==='dinheiro'?'Dinheiro':tab==='cartao'?'Cartão':'PIX'}</div></div>`;
+    document.getElementById('pgto-area').style.display='none';
+    document.querySelectorAll('.tab').forEach(x=>x.style.pointerEvents='none');
+    document.getElementById('cobrar-btn').textContent='+ Nova Venda';
+    document.getElementById('cobrar-btn').onclick=novaVenda;
+    renderHist();renderRelatorio();
+  }
+
+  function novaVenda(){
+    items=[];total=0;tab='dinheiro';
+    document.getElementById('pgto-success').style.display='none';
+    document.getElementById('pgto-area').style.display='block';
+    document.querySelectorAll('.tab').forEach(x=>{x.style.pointerEvents='';x.classList.remove('active');});
+    document.querySelectorAll('.tab')[0].classList.add('active');
+    setTab('dinheiro',document.querySelectorAll('.tab')[0]);
+    document.getElementById('cobrar-btn').textContent='✓ Registrar Pagamento';
+    document.getElementById('cobrar-btn').onclick=cobrar;
+    render();
+  }
+
+  function renderHist(){
+    const el=document.getElementById('hist-list');
+    if(historico.length===0){el.innerHTML='<div class="empty">Sem vendas ainda.</div>';return;}
+    el.innerHTML=historico.slice(0,8).map(v=>`<div class="hist-item"><span>${v.hora}</span><span><span class="badge ${v.forma==='dinheiro'?'bd':v.forma==='cartao'?'bc':'bp'}">${v.forma==='dinheiro'?'Dinheiro':v.forma==='cartao'?'Cartão':'PIX'}</span></span><span style="font-weight:500;color:#a78bfa">${fmt(v.total)}</span></div>`).join('');
+  }
+
+  function renderRelatorio(){
+    const tG=vendas.dinheiro.total+vendas.cartao.total+vendas.pix.total;
+    const qG=vendas.dinheiro.qtd+vendas.cartao.qtd+vendas.pix.qtd;
+    document.getElementById('rel-total').textContent=fmt(tG);
+    document.getElementById('rel-qtd').textContent=qG;
+    document.getElementById('rel-ticket').textContent=qG>0?fmt(tG/qG):'R$ 0,00';
+    const formas=[{k:'dinheiro',l:'Dinheiro',cls:'bd'},{k:'cartao',l:'Cartão',cls:'bc'},{k:'pix',l:'PIX',cls:'bp'}];
+    const pgtoEl=document.getElementById('rel-pgto');
+    if(qG===0){pgtoEl.innerHTML='<div class="empty">Sem dados ainda.</div>';}
+    else{pgtoEl.innerHTML=formas.filter(f=>vendas[f.k].qtd>0).map(f=>`<div class="pgrow"><span><span class="badge ${f.cls}">${f.l}</span></span><span style="color:#7c7c9e;font-size:11px">${vendas[f.k].qtd} venda(s)</span><span style="font-weight:500;color:#a78bfa">${fmt(vendas[f.k].total)}</span></div>`).join('');}
+    const sorted=Object.entries(itensVendidos).sort((a,b)=>b[1]-a[1]);
+    const itEl=document.getElementById('rel-itens');
+    if(sorted.length===0){itEl.innerHTML='<div class="empty">Sem dados ainda.</div>';}
+    else{itEl.innerHTML=sorted.slice(0,6).map(([nome,qtd],i)=>`<div class="pgrow"><span style="color:#7c3aed;font-weight:500">${i+1}°</span><span style="flex:1;margin:0 8px;color:#e2e2f0">${nome}</span><span style="font-weight:500;color:#34d399">${qtd} un.</span></div>`).join('');}
+  }
+
+  function exportCSV(){
+    const tG=vendas.dinheiro.total+vendas.cartao.total+vendas.pix.total;
+    const qG=vendas.dinheiro.qtd+vendas.cartao.qtd+vendas.pix.qtd;
+    const data=new Date().toLocaleDateString('pt-BR');
+    let csv='RELATORIO DE VENDAS - '+data+'\n\n';
+    csv+='RESUMO GERAL\n';
+    csv+='Total Arrecadado;R$ '+fmtNum(tG)+'\n';
+    csv+='Numero de Vendas;'+qG+'\n';
+    csv+='Ticket Medio;R$ '+(qG>0?fmtNum(tG/qG):'0,00')+'\n\n';
+    csv+='POR FORMA DE PAGAMENTO\n';
+    csv+='Forma;Vendas;Total\n';
+    [['dinheiro','Dinheiro'],['cartao','Cartao'],['pix','PIX']].forEach(([k,l])=>{
+      if(vendas[k].qtd>0)csv+=l+';'+vendas[k].qtd+';R$ '+fmtNum(vendas[k].total)+'\n';
+    });
+    csv+='\nITENS MAIS VENDIDOS\n';
+    csv+='Item;Quantidade\n';
+    Object.entries(itensVendidos).sort((a,b)=>b[1]-a[1]).forEach(([nome,qtd])=>{csv+=nome+';'+qtd+'\n';});
+    csv+='\nHISTORICO DE VENDAS\n';
+    csv+='Hora;Forma de Pagamento;Total;Itens\n';
+    historico.forEach(v=>{
+      const itens=v.nomes.map(i=>i.qtd+'x '+i.nome).join(' | ');
+      csv+=v.hora+';'+(v.forma==='dinheiro'?'Dinheiro':v.forma==='cartao'?'Cartao':'PIX')+';R$ '+fmtNum(v.total)+';'+itens+'\n';
+    });
+    const bom='\uFEFF';
+    const blob=new Blob([bom+csv],{type:'text/csv;charset=utf-8;'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download='relatorio_vendas_'+data.replace(/\//g,'-')+'.csv';
+    a.click();URL.revokeObjectURL(url);
+  }
+
+  function exportPDF(){
+    const tG=vendas.dinheiro.total+vendas.cartao.total+vendas.pix.total;
+    const qG=vendas.dinheiro.qtd+vendas.cartao.qtd+vendas.pix.qtd;
+    const data=new Date().toLocaleDateString('pt-BR');
+    const hora=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    const sorted=Object.entries(itensVendidos).sort((a,b)=>b[1]-a[1]);
+    const itensHTML=sorted.length>0?sorted.map((([n,q],i)=>`<tr><td>${i+1}°</td><td>${n.toUpperCase()}</td><td>${q} un.</td></tr>`)).join(''):'<tr><td colspan="3">Sem dados</td></tr>';
+    const pgtoHTML=[['dinheiro','Dinheiro'],['cartao','Cartão'],['pix','PIX']].filter(([k])=>vendas[k].qtd>0).map(([k,l])=>`<tr><td>${l}</td><td>${vendas[k].qtd}</td><td>R$ ${fmtNum(vendas[k].total)}</td></tr>`).join('');
+    const histHTML=historico.length>0?historico.map(v=>`<tr><td>${v.hora}</td><td>${v.forma==='dinheiro'?'Dinheiro':v.forma==='cartao'?'Cartão':'PIX'}</td><td>R$ ${fmtNum(v.total)}</td><td>${v.nomes.map(i=>i.qtd+'x '+i.nome).join(', ')}</td></tr>`).join(''):'<tr><td colspan="4">Sem vendas</td></tr>';
+    const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Relatório de Vendas</title><style>
+      body{font-family:Arial,sans-serif;padding:32px;color:#111;font-size:13px}
+      h1{font-size:20px;margin-bottom:4px;text-transform:uppercase;letter-spacing:2px}
+      .sub{color:#666;font-size:11px;margin-bottom:24px;text-transform:uppercase}
+      h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:20px 0 8px;border-bottom:2px solid #7c3aed;padding-bottom:4px;color:#7c3aed}
+      .cards{display:flex;gap:16px;margin-bottom:8px}
+      .card{flex:1;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;padding:12px}
+      .card .lbl{font-size:10px;color:#666;text-transform:uppercase}
+      .card .val{font-size:20px;font-weight:700;color:#059669}
+      table{width:100%;border-collapse:collapse;margin-bottom:8px}
+      th{background:#7c3aed;color:#fff;padding:7px 10px;text-align:left;font-size:11px;text-transform:uppercase}
+      td{padding:6px 10px;border-bottom:1px solid #eee;font-size:12px}
+      tr:nth-child(even) td{background:#faf9ff}
+      .footer{margin-top:32px;color:#999;font-size:10px;text-transform:uppercase;border-top:1px solid #eee;padding-top:8px}
+    </style></head><body>
+      <h1>Relatório de Vendas</h1>
+      <div class="sub">Data: ${data} — Gerado às ${hora}</div>
+      <h2>Resumo Geral</h2>
+      <div class="cards">
+        <div class="card"><div class="lbl">Total Arrecadado</div><div class="val">R$ ${fmtNum(tG)}</div></div>
+        <div class="card"><div class="lbl">Nº de Vendas</div><div class="val">${qG}</div></div>
+        <div class="card"><div class="lbl">Ticket Médio</div><div class="val">R$ ${qG>0?fmtNum(tG/qG):'0,00'}</div></div>
+      </div>
+      <h2>Por Forma de Pagamento</h2>
+      <table><thead><tr><th>Forma</th><th>Vendas</th><th>Total</th></tr></thead><tbody>${pgtoHTML||'<tr><td colspan="3">Sem dados</td></tr>'}</tbody></table>
+      <h2>Itens Mais Vendidos</h2>
+      <table><thead><tr><th>#</th><th>Item</th><th>Qtd</th></tr></thead><tbody>${itensHTML}</tbody></table>
+      <h2>Histórico de Vendas</h2>
+      <table><thead><tr><th>Hora</th><th>Pagamento</th><th>Total</th><th>Itens</th></tr></thead><tbody>${histHTML}</tbody></table>
+      <div class="footer">Caixa de Vendas — Comidas e Bebidas</div>
+      <script>window.onload=function(){window.print();}<\/script>
+    </body></html>`;
+    const blob=new Blob([html],{type:'text/html'});
+    const url=URL.createObjectURL(blob);
+    window.open(url,'_blank');
+  }
+
+  function showPage(p,el){
+    document.getElementById('page-caixa').style.display=p==='caixa'?'block':'none';
+    document.getElementById('page-relatorio').style.display=p==='relatorio'?'block':'none';
+    document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));
+    el.classList.add('active');
+    if(p==='relatorio')renderRelatorio();
+  }
+
+  function resetDia(){
+    if(!confirm('ZERAR TODOS OS DADOS DO DIA?'))return;
+    vendas={dinheiro:{total:0,qtd:0},cartao:{total:0,qtd:0},pix:{total:0,qtd:0}};
+    itensVendidos={};historico=[];
+    renderRelatorio();renderHist();
+  }
+
+  document.getElementById('c-nome').addEventListener('keydown',e=>{if(e.key==='Enter')addCardapio();});
+  document.getElementById('p-nome').addEventListener('keydown',e=>{if(e.key==='Enter')addItem();});
+</script>
